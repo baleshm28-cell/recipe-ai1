@@ -1,0 +1,6 @@
+{
+  "name": "Recipe AI",
+  "description": "Discover Recipes. Create Delicious Moments. A dedicated AI recipe and cooking assistant powered by Gemini.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

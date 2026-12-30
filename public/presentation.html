@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe AI — Project Presentation Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f4f0;
+        --paper: #ffffff;
+        --paper-soft: #f9f7f4;
+        --ink: #1c1917;
+        --ink-soft: #57534e;
+        --ink-muted: #78716c;
+        --line: #e7e5e4;
+        --orange: #ea580c;
+        --orange-dark: #c2410c;
+        --orange-soft: #fff7ed;
+        --orange-border: #fed7aa;
+        --green: #15803d;
+        --green-soft: #f0fdf4;
+        --green-border: #bbf7d0;
+        --dark: #141312;
+        --dark-card: #211f1d;
+        --dark-line: #312e2a;
+        --slate: #1e293b;
+        --red: #b91c1c;
+        --red-soft: #fef2f2;
+        --blue: #1d4ed8;
+        --blue-soft: #eff6ff;
+        --shadow: 0 24px 60px rgba(28, 25, 23, 0.14);
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        font-family: var(--font-sans);
+        background: #1b1917;
+        color: var(--ink);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Top Presentation Chrome */
+      .deck-app {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(234, 88, 12, 0.14), transparent 34%),
+          radial-gradient(circle at 86% 88%, rgba(21, 128, 61, 0.12), transparent 34%),
+          #161412;
+      }
+
+      .stage {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 28px 80px;
+        min-height: 0;
+      }
+
+      /* Fixed 16:9 slide frame scaled smoothly via CSS transform */
+      .slide-viewport {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        transform-origin: center center;
+        box-shadow: var(--shadow);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        width: 1280px;
+        height: 720px;
+        padding: 50px 58px 46px;
+        background: var(--paper);
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .slide.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      .slide.dark {
+        background: var(--dark);
+        color: #fafaf9;
+      }
+
+      /* Slide Header & Footer */
+      .slide-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 20px;
+        flex-shrink: 0;
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--orange);
+        margin-bottom: 8px;
+      }
+
+      .slide.dark .eyebrow {
+        color: #fb923c;
+      }
+
+      .slide-title {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .slide.dark .slide-title {
+        color: #ffffff;
+      }
+
+      .slide-sub {
+        font-size: 15px;
+        color: var(--ink-soft);
+        margin-top: 8px;
+        max-width: 780px;
+        line-height: 1.45;
+      }
+
+      .slide.dark .slide-sub {
+        color: #a8a29e;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: var(--orange-soft);
+        border: 1px solid var(--orange-border);
+        color: var(--orange-dark);
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .slide.dark .brand-mark {
+        background: rgba(234, 88, 12, 0.16);
+        border-color: rgba(251, 146, 60, 0.35);
+        color: #fdba74;
+      }
+
+      .slide-body {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .slide-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+      }
+
+      .slide.dark .slide-foot {
+        border-top-color: var(--dark-line);
+        color: #78716c;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+      }
+
+      /* Grids & Cards */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--paper-soft);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+
+      .card.white {
+        background: #ffffff;
+      }
+
+      .card.orange {
+        background: var(--orange-soft);
+        border-color: var(--orange-border);
+      }
+
+      .card.green {
+        background: var(--green-soft);
+        border-color: var(--green-border);
+      }
+
+      .card.red {
+        background: var(--red-soft);
+        border-color: #fecaca;
+      }
+
+      .card.blue {
+        background: var(--blue-soft);
+        border-color: #bfdbfe;
+      }
+
+      .card.dark-box {
+        background: var(--dark-card);
+        border: 1px solid var(--dark-line);
+        color: #f5f5f4;
+      }
+
+      .card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+
+      .card.dark-box h3 {
+        color: #ffffff;
+      }
+
+      .card p,
+      .card li {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: var(--ink-soft);
+      }
+
+      .card.dark-box p,
+      .card.dark-box li {
+        color: #d6d3d1;
+      }
+
+      .clean-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .clean-list li {
+        padding-left: 20px;
+        position: relative;
+      }
+
+      .clean-list li::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--orange);
+        position: absolute;
+        left: 2px;
+        top: 7px;
+      }
+
+      .clean-list.green li::before {
+        background: var(--green);
+      }
+
+      .clean-list.red li::before {
+        background: var(--red);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        background: var(--orange-soft);
+        color: var(--orange-dark);
+        border: 1px solid var(--orange-border);
+      }
+
+      .tag.green {
+        background: var(--green-soft);
+        color: var(--green);
+        border-color: var(--green-border);
+      }
+
+      .tag.dark {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e7e5e4;
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .code-block {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        line-height: 1.55;
+        background: #181615;
+        color: #e7e5e4;
+        border-radius: 14px;
+        padding: 16px 18px;
+        border: 1px solid #2e2a27;
+        overflow: hidden;
+        white-space: pre;
+      }
+
+      .code-kw { color: #fb923c; }
+      .code-fn { color: #86efac; }
+      .code-str { color: #fde68a; }
+      .code-cm { color: #78716c; }
+
+      /* Slide 1 Hero */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        align-items: center;
+        flex: 1;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: 74px;
+        line-height: 0.98;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+
+      .hero-title span {
+        color: #fb923c;
+      }
+
+      .hero-desc {
+        font-size: 20px;
+        line-height: 1.48;
+        color: #d6d3d1;
+        margin-bottom: 28px;
+        max-width: 600px;
+      }
+
+      .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 32px;
+      }
+
+      .hero-visual {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hero-main-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .hero-mini-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .hero-mini-strip img {
+        width: 100%;
+        height: 104px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      /* Dish Photo Grid (Slide 5) */
+      .photo-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .photo-card {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #ffffff;
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 138px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-card .cap {
+        padding: 9px 11px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .photo-card .subcap {
+        font-size: 10.5px;
+        color: var(--ink-muted);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+
+      /* Timeline (Slide 8) */
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        margin-top: 8px;
+      }
+
+      .t-step {
+        background: var(--paper-soft);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 15px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+      }
+
+      .t-step.accent {
+        background: var(--orange-soft);
+        border-color: var(--orange-border);
+      }
+
+      .t-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .t-step.accent .t-num {
+        background: var(--orange);
+      }
+
+      .t-step h4 {
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+
+      .t-step p {
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+      }
+
+      /* Screenshot frame (Slide 9) */
+      .shot-wrap {
+        background: #f5f5f4;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .shot-wrap img {
+        height: 270px;
+        width: auto;
+        border-radius: 12px;
+        border: 1px solid #d6d3d1;
+        object-fit: cover;
+        flex-shrink: 0;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Demo step cards (Slide 10) */
+      .demo-card {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: var(--paper-soft);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 15px 16px;
+      }
+
+      .demo-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .demo-card h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 3px;
+      }
+
+      .demo-card p {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        line-height: 1.4;
+      }
+
+      /* Bottom Navigation Bar */
+      .toolbar {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(24, 22, 20, 0.92);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 7px 12px;
+        z-index: 50;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      }
+
+      .tb-btn {
+        background: transparent;
+        border: none;
+        color: #e7e5e4;
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 7px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .tb-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .tb-btn.primary {
+        background: var(--orange);
+        color: #ffffff;
+      }
+
+      .tb-btn.primary:hover {
+        background: var(--orange-dark);
+      }
+
+      .tb-counter {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: #a8a29e;
+        padding: 0 8px;
+        min-width: 64px;
+        text-align: center;
+      }
+
+      .tb-sep {
+        width: 1px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      /* Speaker Notes Drawer */
+      .notes-drawer {
+        position: fixed;
+        right: 20px;
+        bottom: 78px;
+        width: 420px;
+        max-width: calc(100vw - 40px);
+        background: rgba(20, 19, 18, 0.96);
+        border: 1px solid rgba(251, 146, 60, 0.4);
+        border-radius: 16px;
+        padding: 18px 20px;
+        color: #f5f5f4;
+        z-index: 60;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        display: none;
+      }
+
+      .notes-drawer.open {
+        display: block;
+      }
+
+      .notes-drawer h5 {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #fb923c;
+        margin-bottom: 8px;
+      }
+
+      .notes-drawer p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: #e7e5e4;
+      }
+
+      /* Slide Overview Grid */
+      .overview {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 14, 13, 0.96);
+        z-index: 80;
+        display: none;
+        padding: 40px;
+        overflow-y: auto;
+      }
+
+      .overview.open {
+        display: block;
+      }
+
+      .overview-head {
+        max-width: 1160px;
+        margin: 0 auto 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+      }
+
+      .overview-grid {
+        max-width: 1160px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .ov-item {
+        background: #23201d;
+        border: 1px solid #3a3530;
+        border-radius: 14px;
+        padding: 18px;
+        color: #f5f5f4;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .ov-item:hover,
+      .ov-item.current {
+        border-color: var(--orange);
+        transform: translateY(-2px);
+      }
+
+      .ov-item .ov-n {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: #fb923c;
+        margin-bottom: 6px;
+      }
+
+      .ov-item .ov-t {
+        font-family: var(--font-display);
+        font-size: 18px;
+        line-height: 1.2;
+      }
+
+      /* Print to PDF — 1 Slide Per Landscape Page (PPT Export Ready!) */
+      @media print {
+        @page {
+          size: 1280px 720px landscape;
+          margin: 0;
+        }
+        html,
+        body {
+          background: #ffffff !important;
+          overflow: visible !important;
+          height: auto !important;
+        }
+        .deck-app {
+          display: block !important;
+          height: auto !important;
+          width: auto !important;
+          background: none !important;
+        }
+        .stage {
+          display: block !important;
+          padding: 0 !important;
+        }
+        .slide-viewport {
+          width: auto !important;
+          height: auto !important;
+          transform: none !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+          overflow: visible !important;
+        }
+        .slide {
+          display: flex !important;
+          opacity: 1 !important;
+          position: relative !important;
+          page-break-after: always;
+          break-after: page;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+        .slide:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+        .toolbar,
+        .notes-drawer,
+        .overview {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck-app">
+      <div class="stage">
+        <div class="slide-viewport" id="viewport">
+
+          <!-- SLIDE 1: TITLE SLIDE -->
+          <section class="slide dark active" data-title="Title — Recipe AI" data-notes="Good morning/afternoon sir. Today I'm presenting Recipe AI — a full-stack, domain-specific AI recipe and cooking assistant built with React, Express, Google Gemini, and Firebase Cloud Firestore. Its core goal is simple: One AI, Only Recipes, Unlimited Food Ideas.">
+            <div class="hero-grid">
+              <div>
+                <div class="eyebrow">Full-Stack AI Project Presentation</div>
+                <h1 class="hero-title">Recipe <span>AI</span></h1>
+                <p class="hero-desc">
+                  Discover Recipes. Create Delicious Moments.<br />
+                  A dedicated culinary chatbot powered by <strong>Google Gemini</strong> and secured by <strong>Firebase Cloud Firestore</strong>.
+                </p>
+                <div class="hero-pills">
+                  <span class="tag dark">React 19 + TypeScript</span>
+                  <span class="tag dark">Node.js + Express</span>
+                  <span class="tag dark">Gemini 3.5 Flash Lite</span>
+                  <span class="tag dark">Cloud Firestore</span>
+                  <span class="tag dark">Zero-Trust Rules</span>
+                </div>
+                <div style="border-top: 1px solid #312e2a; padding-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px; color: #a8a29e;">
+                  <div>
+                    <div style="color:#78716c; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Live App URL</div>
+                    <div class="mono" style="font-size:11.5px; color:#f5f5f4;">ais-pre-5vzbyxnyqazbwd7dez4yej...</div>
+                  </div>
+                  <div>
+                    <div style="color:#78716c; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px;">Core Identity</div>
+                    <div style="color:#fdba74; font-weight:600;">One AI. Only Recipes. Unlimited Ideas.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <img class="hero-main-img" src="/src/assets/images/hero_culinary_mark_1798444811168.jpg" alt="Recipe AI ceramic bowl with saffron and basil" />
+                <div class="hero-mini-strip">
+                  <img src="/src/assets/images/recipe_butter_chicken_1798444813087.jpg" alt="Butter Chicken" />
+                  <img src="/src/assets/images/recipe_neapolitan_pasta_1798444814412.jpg" alt="Pasta" />
+                  <img src="/src/assets/images/recipe_korean_bibimbap_1798444812284.jpg" alt="Korean Bibimbap" />
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Recipe AI · Project Presentation</span>
+              <span class="mono">01 / 12 · Use ← → keys or Print PDF</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 2: PROBLEM & OBJECTIVE -->
+          <section class="slide" data-title="Problem Statement & Objectives" data-notes="General AI chatbots mix coding, politics, and trivia with cooking, often giving messy paragraphs without saving preferences or allergies. Recipe AI solves this with a focused recipe-only assistant, structured cooking cards, multimodal inputs, and secure cloud persistence.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">01 · Motivation</div>
+                <h2 class="slide-title">Problem Statement &amp; Objectives</h2>
+                <p class="slide-sub">Why build a specialized culinary AI instead of using a general-purpose chatbot?</p>
+              </div>
+              <div class="brand-mark">Recipe AI</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="align-items: stretch;">
+                <div class="card red" style="display:flex; flex-direction:column; gap:14px;">
+                  <span class="tag" style="background:#fee2e2; color:#991b1b; border-color:#fecaca; width:fit-content;">The Problem</span>
+                  <h3>Challenges With General Chatbots</h3>
+                  <ul class="clean-list red">
+                    <li><strong>Unfocused scope:</strong> Mixes cooking with math, coding, politics, and unrelated trivia.</li>
+                    <li><strong>Unstructured outputs:</strong> Often returns plain walls of text lacking prep time, substitutions, or allergy warnings.</li>
+                    <li><strong>Forgotten preferences:</strong> Doesn't remember diet (Veg/Vegan/Non-Veg), allergies, skill level, or favourite recipes.</li>
+                    <li><strong>Security &amp; privacy risks:</strong> Exposing API keys or weak database rules creates serious vulnerabilities.</li>
+                  </ul>
+                  <img src="/src/assets/images/recipe_mexican_tacos_1798444814110.jpg" alt="Mexican Tacos" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-top:auto;" />
+                </div>
+                <div class="card green" style="display:flex; flex-direction:column; gap:14px;">
+                  <span class="tag green" style="width:fit-content;">Our Solution</span>
+                  <h3>Recipe AI Project Objectives</h3>
+                  <ul class="clean-list green">
+                    <li><strong>Strict recipe-only AI:</strong> Politely greets users, answers only culinary topics, and rejects off-topic requests.</li>
+                    <li><strong>Complete formatted recipes:</strong> Streams full ingredients, step-by-step instructions, tips, swaps, storage &amp; allergy notes.</li>
+                    <li><strong>Multimodal cooking assistant:</strong> Supports text, food photo upload, recipe file attachments, and voice input/output.</li>
+                    <li><strong>Personal cookbook &amp; cloud sync:</strong> Stores chats, preferences, saved recipes, and history securely in Firestore.</li>
+                  </ul>
+                  <img src="/src/assets/images/recipe_chocolate_tart_1798444815936.jpg" alt="Dark Chocolate Tart" style="width:100%; height:180px; object-fit:cover; border-radius:12px; margin-top:auto;" />
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Problem Statement &amp; Solution</span>
+              <span class="mono">02 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 3: TECH STACK -->
+          <section class="slide" data-title="Technology Stack" data-notes="Here is our full-stack architecture. React 19 with TypeScript and Tailwind v4 powers the UI. Express acts as a secure server-side API proxy calling Google Gemini 3.5 Flash Lite. Firebase handles both authentication and Cloud Firestore storage, with Zod validating every API payload and ESLint auditing our security rules.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">02 · Tools &amp; Technologies</div>
+                <h2 class="slide-title">Full-Stack Technology Stack</h2>
+                <p class="slide-sub">Modern, type-safe web stack chosen for speed, security, and cross-device responsiveness.</p>
+              </div>
+              <div class="brand-mark">Recipe AI</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-3">
+                <div class="card white">
+                  <span class="tag">Frontend</span>
+                  <h3 style="margin-top:10px;">React 19 + TypeScript + Vite 8</h3>
+                  <p>Modular single-page application with strict TypeScript types, fast Vite bundling, and reusable components for chat, discovery, cookbook, and settings.</p>
+                </div>
+                <div class="card white">
+                  <span class="tag">Styling &amp; UI</span>
+                  <h3 style="margin-top:10px;">Tailwind CSS v4 + Lucide Icons</h3>
+                  <p>Responsive mobile/tablet/desktop layout with Light &amp; Dark themes, editorial typography (<span class="mono" style="font-size:12px;">Fraunces</span> + <span class="mono" style="font-size:12px;">Plus Jakarta Sans</span>), and zero external CSS bloat.</p>
+                </div>
+                <div class="card white">
+                  <span class="tag">Backend API</span>
+                  <h3 style="margin-top:10px;">Node.js + Express + Zod</h3>
+                  <p>Server-side proxy (<span class="mono" style="font-size:12px;">server.ts</span>) handling Server-Sent Events (SSE) streaming, strict request schema validation with Zod, and security headers.</p>
+                </div>
+                <div class="card orange">
+                  <span class="tag">AI Engine</span>
+                  <h3 style="margin-top:10px;">Google Gemini API</h3>
+                  <p><span class="mono" style="font-size:12px;">gemini-3.5-flash-lite</span> via official <span class="mono" style="font-size:12px;">@google/genai</span> Interactions API for fast streaming recipes and multimodal food image analysis.</p>
+                </div>
+                <div class="card green">
+                  <span class="tag green">Database</span>
+                  <h3 style="margin-top:10px;">Cloud Firestore + LocalStorage</h3>
+                  <p>Serverless NoSQL cloud database for real-time sync across verified user accounts, plus browser <span class="mono" style="font-size:12px;">localStorage</span> fallback for Guest Mode.</p>
+                </div>
+                <div class="card blue">
+                  <span class="tag" style="background:#dbeafe; color:#1d4ed8; border-color:#bfdbfe;">Auth &amp; Testing</span>
+                  <h3 style="margin-top:10px;">Firebase Auth + ESLint Audit</h3>
+                  <p>Google Sign-In &amp; Email/Password verification. Static rule auditing with <span class="mono" style="font-size:11px;">@firebase/eslint-plugin-security-rules</span> and <span class="mono" style="font-size:12px;">tsc --noEmit</span>.</p>
+                </div>
+              </div>
+              <div class="card" style="margin-top:18px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 22px;">
+                <div style="font-size:13.5px; color:var(--ink);">
+                  <strong>Key Architectural Principle:</strong> The browser <span style="color:var(--orange-dark); font-weight:700;">never</span> talks to Gemini directly — every AI request goes through Express so <span class="mono" style="font-size:12px;">GEMINI_API_KEY</span> stays hidden server-side.
+                </div>
+                <span class="tag green">Server-Side Proxy</span>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Technology Stack</span>
+              <span class="mono">03 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 4: ARCHITECTURE DIAGRAM -->
+          <section class="slide" data-title="System Architecture & Data Flow" data-notes="Walk sir through this diagram from left to right. The user sends text, voice, or an image. The React client sends AI queries to our Express backend via Server-Sent Events for live streaming, while verified users sync their private data directly to Cloud Firestore protected by security rules.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">03 · System Architecture</div>
+                <h2 class="slide-title">How Recipe AI Works End-to-End</h2>
+                <p class="slide-sub">Clean separation between presentation layer, secure AI backend proxy, and owner-isolated cloud database.</p>
+              </div>
+              <div class="brand-mark">Live SSE Stream</div>
+            </div>
+            <div class="slide-body">
+              <!-- Crisp Vector Architecture Diagram -->
+              <svg viewBox="0 0 1160 320" width="100%" height="320" role="img" aria-label="Recipe AI System Architecture Diagram" style="display:block;">
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#78716c"/>
+                  </marker>
+                  <marker id="arrOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+                  </marker>
+                  <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/>
+                  </marker>
+                </defs>
+
+                <!-- Box 1: User -->
+                <rect x="10" y="75" width="210" height="170" rx="18" fill="#fafaf9" stroke="#d6d3d1" stroke-width="2"/>
+                <rect x="28" y="95" width="100" height="24" rx="6" fill="#1c1917"/>
+                <text x="78" y="111" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">USER DEVICE</text>
+                <text x="28" y="148" fill="#1c1917" font-size="16" font-weight="700" font-family="Plus Jakarta Sans">Web / Mobile UI</text>
+                <text x="28" y="174" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• Typed recipes &amp; chats</text>
+                <text x="28" y="196" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• Food photo (≤ 5 MB)</text>
+                <text x="28" y="218" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• Voice + .txt/.csv files</text>
+
+                <!-- Box 2: React SPA -->
+                <rect x="285" y="65" width="235" height="190" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+                <rect x="303" y="85" width="118" height="24" rx="6" fill="#ea580c"/>
+                <text x="362" y="101" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">FRONTEND SPA</text>
+                <text x="303" y="138" fill="#1c1917" font-size="16" font-weight="700" font-family="Plus Jakarta Sans">React 19 + Vite</text>
+                <text x="303" y="164" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• SafeMarkdown.tsx (XSS-free)</text>
+                <text x="303" y="186" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• recipeParser.ts (Save Card)</text>
+                <text x="303" y="208" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• Web Speech API (Mic / TTS)</text>
+                <text x="303" y="230" fill="#57534e" font-size="12.5" font-family="Plus Jakarta Sans">• localStorage (Guest Mode)</text>
+
+                <!-- Box 3: Express Proxy -->
+                <rect x="595" y="16" width="250" height="145" rx="18" fill="#1c1917" stroke="#44403c" stroke-width="2"/>
+                <rect x="613" y="34" width="136" height="22" rx="6" fill="#ea580c"/>
+                <text x="681" y="49" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">BACKEND PROXY</text>
+                <text x="613" y="82" fill="#ffffff" font-size="15.5" font-weight="700" font-family="Plus Jakarta Sans">Express (server.ts)</text>
+                <text x="613" y="106" fill="#d6d3d1" font-size="12" font-family="Plus Jakarta Sans">• Zod input validation</text>
+                <text x="613" y="126" fill="#d6d3d1" font-size="12" font-family="Plus Jakarta Sans">• Greeting fast-path (&lt;10ms)</text>
+                <text x="613" y="146" fill="#fdba74" font-size="12" font-family="Plus Jakarta Sans">• Recipe-only system prompt</text>
+
+                <!-- Box 4: Gemini -->
+                <rect x="920" y="16" width="225" height="145" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+                <rect x="938" y="34" width="112" height="22" rx="6" fill="#1d4ed8"/>
+                <text x="994" y="49" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">GOOGLE AI</text>
+                <text x="938" y="82" fill="#1e3a8a" font-size="15.5" font-weight="700" font-family="Plus Jakarta Sans">Gemini AI Model</text>
+                <text x="938" y="106" fill="#334155" font-size="12" font-family="JetBrains Mono">gemini-3.5-flash-lite</text>
+                <text x="938" y="127" fill="#475569" font-size="12" font-family="Plus Jakarta Sans">• Streaming text + recipes</text>
+                <text x="938" y="146" fill="#475569" font-size="12" font-family="Plus Jakarta Sans">• Food image analysis</text>
+
+                <!-- Box 5: Firebase -->
+                <rect x="595" y="182" width="550" height="122" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+                <rect x="613" y="198" width="150" height="22" rx="6" fill="#15803d"/>
+                <text x="688" y="213" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">FIREBASE CLOUD</text>
+                <text x="613" y="246" fill="#14532d" font-size="16" font-weight="700" font-family="Plus Jakarta Sans">Firebase Auth  +  Cloud Firestore Database</text>
+                <text x="613" y="271" fill="#166534" font-size="12.5" font-family="Plus Jakarta Sans">Google Sign-In &amp; Email Auth  ·  Owner-isolated /users/{userId} collections</text>
+                <text x="613" y="291" fill="#166534" font-size="12" font-family="JetBrains Mono">profiles · preferences · conversations · messages · savedRecipes · history</text>
+
+                <!-- Arrows -->
+                <line x1="220" y1="160" x2="281" y2="160" stroke="#78716c" stroke-width="2.5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+                <text x="251" y="148" text-anchor="middle" fill="#57534e" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">HTTPS</text>
+
+                <path d="M 520 120 C 555 120, 555 88, 591 88" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrOrange)" marker-start="url(#arrOrange)"/>
+                <text x="556" y="76" text-anchor="middle" fill="#c2410c" font-size="10.5" font-weight="700" font-family="JetBrains Mono">SSE /api/*</text>
+
+                <line x1="845" y1="88" x2="916" y2="88" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrOrange)" marker-start="url(#arrOrange)"/>
+                <text x="880" y="76" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="700" font-family="JetBrains Mono">API Key</text>
+
+                <path d="M 520 205 C 555 205, 555 243, 591 243" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrGreen)" marker-start="url(#arrGreen)"/>
+                <text x="556" y="264" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700" font-family="JetBrains Mono">Auth Token</text>
+              </svg>
+
+              <!-- 4-Step Trace -->
+              <div class="grid-4" style="margin-top: 12px;">
+                <div class="card white" style="padding:13px 16px;">
+                  <div class="mono" style="font-size:11px; color:var(--orange); font-weight:700;">STEP 1 · INPUT</div>
+                  <p style="margin-top:4px; font-size:12.5px;">User asks <em>"How to make biryani"</em> + sends diet &amp; allergy prefs.</p>
+                </div>
+                <div class="card white" style="padding:13px 16px;">
+                  <div class="mono" style="font-size:11px; color:var(--orange); font-weight:700;">STEP 2 · VALIDATE</div>
+                  <p style="margin-top:4px; font-size:12.5px;">Express validates with Zod &amp; attaches strict culinary guardrails.</p>
+                </div>
+                <div class="card white" style="padding:13px 16px;">
+                  <div class="mono" style="font-size:11px; color:var(--orange); font-weight:700;">STEP 3 · STREAM</div>
+                  <p style="margin-top:4px; font-size:12.5px;">Gemini streams Markdown live token-by-token via SSE to UI.</p>
+                </div>
+                <div class="card white" style="padding:13px 16px;">
+                  <div class="mono" style="font-size:11px; color:var(--green); font-weight:700;">STEP 4 · PERSIST</div>
+                  <p style="margin-top:4px; font-size:12.5px;">Saved to Firestore (verified) or localStorage (guest) + History.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>System Architecture &amp; Request Flow</span>
+              <span class="mono">04 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 5: FEATURES & VISUAL GALLERY -->
+          <section class="slide" data-title="Core Features & Visual Gallery" data-notes="These are the actual generated high-resolution food photos inside Recipe AI, served locally from src/assets/images so images load reliably without external hotlink failures. Highlight multimodal input (image, file, voice), Recipe Discovery with Load More, and the personal cookbook.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">04 · Application Features</div>
+                <h2 class="slide-title">Core Features &amp; Recipe Gallery</h2>
+                <p class="slide-sub">Everything a home cook needs in one clean, responsive interface — with real local food photography.</p>
+              </div>
+              <div class="brand-mark">Light &amp; Dark Mode</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-3">
+                <div class="card orange" style="padding:16px 18px;">
+                  <h3>Strict Recipe-Only AI Chat</h3>
+                  <p>Natural greetings (<span class="mono" style="font-size:11.5px;">hi/hello/thanks</span>), complete Markdown recipes, and instant polite rejection for non-food queries like sports or coding.</p>
+                </div>
+                <div class="card white" style="padding:16px 18px;">
+                  <h3>Multimodal Inputs &amp; Voice</h3>
+                  <p>Upload food photos (JPG/PNG/WebP), attach recipe files (<span class="mono" style="font-size:11.5px;">.txt/.md/.csv/.json</span>), speak with Web Speech mic, or listen aloud.</p>
+                </div>
+                <div class="card green" style="padding:16px 18px;">
+                  <h3>Recipe Discovery Hub</h3>
+                  <p>Filter by cuisine, diet, quick (≤30 min), or desserts. Search by pantry ingredients, Random Recipe, and <strong>Load More Recipes</strong> with zero duplicates.</p>
+                </div>
+                <div class="card white" style="padding:16px 18px;">
+                  <h3>Personal Cookbook &amp; History</h3>
+                  <p>One-click <strong>Save Recipe</strong> &amp; <strong>Open Recipe Card</strong> directly under any chat recipe, plus Saved Recipes library and viewed History.</p>
+                </div>
+                <div class="card white" style="padding:16px 18px;">
+                  <h3>4-Tab Settings Modal</h3>
+                  <p>Customize Profile, Personalization (cuisine, diet, language, skill, allergies), Voice &amp; Images, and Data Controls (export JSON / clear history).</p>
+                </div>
+                <div class="card white" style="padding:16px 18px;">
+                  <h3>Cloud Sync + Guest Mode</h3>
+                  <p>Sign in with Google or Email/Password to sync across devices, or cook immediately in Guest Mode stored locally on the device.</p>
+                </div>
+              </div>
+
+              <!-- Real Local Generated Dish Images -->
+              <div class="photo-strip">
+                <div class="photo-card">
+                  <img src="/src/assets/images/recipe_butter_chicken_1798444813087.jpg" alt="Butter Chicken" />
+                  <div class="cap">Butter Chicken<div class="subcap">Indian · Non-Veg</div></div>
+                </div>
+                <div class="photo-card">
+                  <img src="/src/assets/images/recipe_neapolitan_pasta_1798444814412.jpg" alt="Tagliatelle Pasta" />
+                  <div class="cap">Burrata Tagliatelle<div class="subcap">Italian · Vegetarian</div></div>
+                </div>
+                <div class="photo-card">
+                  <img src="/src/assets/images/recipe_korean_bibimbap_1798444812284.jpg" alt="Korean Bibimbap" />
+                  <div class="cap">Korean Bibimbap<div class="subcap">Korean · Balanced</div></div>
+                </div>
+                <div class="photo-card">
+                  <img src="/src/assets/images/recipe_mexican_tacos_1798444814110.jpg" alt="Mexican Tacos" />
+                  <div class="cap">Street Tacos<div class="subcap">Mexican · Quick</div></div>
+                </div>
+                <div class="photo-card">
+                  <img src="/src/assets/images/recipe_chocolate_tart_1798444815936.jpg" alt="Dark Chocolate Tart" />
+                  <div class="cap">Dark Chocolate Tart<div class="subcap">French · Dessert</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Core Features &amp; Bundled Culinary Assets (/src/assets/images/)</span>
+              <span class="mono">05 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 6: DATABASE DESIGN -->
+          <section class="slide" data-title="Database Design — Cloud Firestore" data-notes="For persistence, we chose Google Cloud Firestore — a serverless NoSQL document database inside Firebase project fabled-antonym-kcxst. Every single collection sits strictly underneath /users/{userId}, which makes per-user isolation clean and verifiable. Guest users automatically fall back to browser localStorage.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">05 · Database Architecture</div>
+                <h2 class="slide-title">Database Used: Cloud Firestore (NoSQL)</h2>
+                <p class="slide-sub">Hierarchical, owner-scoped document model (<span class="mono" style="font-size:13px;">project: fabled-antonym-kcxst</span>) with <span class="mono" style="font-size:13px;">localStorage</span> fallback for Guest Mode.</p>
+              </div>
+              <div class="brand-mark" style="background:var(--green-soft); border-color:var(--green-border); color:var(--green);">NoSQL · Cloud Sync</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:24px; align-items:center;">
+                <!-- Visual Hierarchy SVG -->
+                <svg viewBox="0 0 580 390" width="100%" height="390" role="img" aria-label="Firestore Collection Tree">
+                  <!-- Root -->
+                  <rect x="16" y="18" width="250" height="58" rx="12" fill="#14532d"/>
+                  <text x="34" y="42" fill="#86efac" font-size="10.5" font-weight="700" font-family="JetBrains Mono">ROOT COLLECTION</text>
+                  <text x="34" y="62" fill="#ffffff" font-size="15" font-weight="700" font-family="JetBrains Mono">/users/{userId}</text>
+
+                  <!-- Connector trunk -->
+                  <line x1="48" y1="76" x2="48" y2="345" stroke="#86efac" stroke-width="3"/>
+
+                  <!-- Branch 1: preferences -->
+                  <line x1="48" y1="115" x2="96" y2="115" stroke="#86efac" stroke-width="3"/>
+                  <rect x="96" y="88" width="468" height="52" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+                  <text x="112" y="110" fill="#14532d" font-size="13" font-weight="700" font-family="JetBrains Mono">/preferences/settings</text>
+                  <text x="112" y="128" fill="#166534" font-size="11.5" font-family="Plus Jakarta Sans">cuisine, dietType, language, skillLevel, allergies[], voice, theme</text>
+
+                  <!-- Branch 2: conversations -->
+                  <line x1="48" y1="180" x2="96" y2="180" stroke="#86efac" stroke-width="3"/>
+                  <rect x="96" y="153" width="468" height="52" rx="11" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+                  <text x="112" y="175" fill="#9a3412" font-size="13" font-weight="700" font-family="JetBrains Mono">/conversations/{conversationId}</text>
+                  <text x="112" y="193" fill="#c2410c" font-size="11.5" font-family="Plus Jakarta Sans">ownerId, title, lastMessagePreview, messageCount, timestamps</text>
+
+                  <!-- Sub-branch: messages -->
+                  <path d="M 130 205 L 130 245 L 166 245" fill="none" stroke="#fdba74" stroke-width="3"/>
+                  <rect x="166" y="217" width="398" height="54" rx="11" fill="#ffffff" stroke="#fdba74" stroke-width="1.8"/>
+                  <text x="182" y="239" fill="#9a3412" font-size="12.5" font-weight="700" font-family="JetBrains Mono">/messages/{messageId}</text>
+                  <text x="182" y="257" fill="#57534e" font-size="11.5" font-family="Plus Jakarta Sans">role, content (≤16KB), isRejection, attachmentLabel, recipeData</text>
+
+                  <!-- Branch 3: savedRecipes -->
+                  <line x1="48" y1="305" x2="96" y2="305" stroke="#86efac" stroke-width="3"/>
+                  <rect x="96" y="281" width="468" height="50" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+                  <text x="112" y="302" fill="#14532d" font-size="13" font-weight="700" font-family="JetBrains Mono">/savedRecipes/{recipeId}</text>
+                  <text x="112" y="320" fill="#166534" font-size="11.5" font-family="Plus Jakarta Sans">title, ingredients[], instructions[], tips[], swaps[], nutritionNote</text>
+
+                  <!-- Branch 4: history -->
+                  <line x1="48" y1="345" x2="96" y2="345" stroke="#86efac" stroke-width="3"/>
+                  <rect x="96" y="339" width="468" height="44" rx="11" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.8"/>
+                  <text x="112" y="366" fill="#1c1917" font-size="13" font-weight="700" font-family="JetBrains Mono">/history/{historyId}  <tspan font-family="Plus Jakarta Sans" font-weight="500" font-size="11.5" fill="#57534e">· recipeId, title, cuisine, viewedAt</tspan></text>
+                </svg>
+
+                <!-- Why Firestore + Dual Persistence -->
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="card green">
+                    <h3>Why Cloud Firestore?</h3>
+                    <ul class="clean-list green">
+                      <li><strong>Real-time multi-device sync</strong> for signed-in verified users.</li>
+                      <li><strong>Flexible document model</strong> fits nested recipes, arrays of ingredients &amp; step lists naturally.</li>
+                      <li><strong>Strict per-user tree</strong> makes security rules short, explicit, and audit-friendly.</li>
+                      <li><strong>Zero base64 blobs stored:</strong> keeps database fast and quota-efficient (images use local keys).</li>
+                    </ul>
+                  </div>
+                  <div class="card white">
+                    <h3>Dual-Layer Storage Strategy</h3>
+                    <div class="grid-2" style="gap:10px; margin-top:8px;">
+                      <div style="padding:10px 12px; border-radius:10px; background:var(--green-soft); border:1px solid var(--green-border);">
+                        <div style="font-size:12px; font-weight:700; color:var(--green);">Verified Cloud User</div>
+                        <div style="font-size:11.5px; color:#166534; margin-top:3px;">Google Sign-In / verified Email → Cloud Firestore</div>
+                      </div>
+                      <div style="padding:10px 12px; border-radius:10px; background:var(--paper-soft); border:1px solid var(--line);">
+                        <div style="font-size:12px; font-weight:700; color:var(--ink);">Guest Mode</div>
+                        <div style="font-size:11.5px; color:var(--ink-soft); margin-top:3px;">Instant access → Browser <span class="mono" style="font-size:10.5px;">localStorage</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Database Schema · Defined in firebase-blueprint.json</span>
+              <span class="mono">06 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 7: SECURITY FEATURES -->
+          <section class="slide" data-title="Security Features — Defense in Depth" data-notes="Security was designed from day one. We use 5 layers: API key kept on server only, Zod input validation, zero-trust Firestore rules audited with ESLint security plugin (blocking 12 classic attacks called the Dirty Dozen), XSS-free Markdown rendering with no dangerouslySetInnerHTML, and strict recipe-only AI guardrails.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">06 · Security Architecture</div>
+                <h2 class="slide-title">5-Layer Security Implementation</h2>
+                <p class="slide-sub">Defense-in-depth across API keys, input validation, database rules, rendering, and AI behavior.</p>
+              </div>
+              <div class="brand-mark" style="background:var(--dark); color:#fdba74; border-color:var(--dark-line);">Zero-Trust Default Deny</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:24px; align-items:stretch;">
+                <!-- 5 Stacked Security Layers -->
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="card white" style="padding:12px 16px; display:flex; gap:14px; align-items:center;">
+                    <span class="tag" style="min-width:74px; text-align:center;">Layer 1</span>
+                    <div><strong style="font-size:13.5px;">Server-Side API Key Isolation</strong><p style="font-size:12px;">GEMINI_API_KEY lives solely in <span class="mono" style="font-size:11px;">process.env</span> on Express — never exposed to the client or UI.</p></div>
+                  </div>
+                  <div class="card white" style="padding:12px 16px; display:flex; gap:14px; align-items:center;">
+                    <span class="tag" style="min-width:74px; text-align:center;">Layer 2</span>
+                    <div><strong style="font-size:13.5px;">Backend Validation &amp; Security Headers</strong><p style="font-size:12px;">Zod schemas enforce types, lengths &amp; JPEG/PNG/WebP only; headers set <span class="mono" style="font-size:11px;">nosniff</span> &amp; <span class="mono" style="font-size:11px;">strict-origin</span>.</p></div>
+                  </div>
+                  <div class="card green" style="padding:12px 16px; display:flex; gap:14px; align-items:center;">
+                    <span class="tag green" style="min-width:74px; text-align:center;">Layer 3</span>
+                    <div><strong style="font-size:13.5px;">Zero-Trust Firestore Rules (ESLint Audited)</strong><p style="font-size:12px;">Default deny-all, verified email required, immutable <span class="mono" style="font-size:11px;">ownerId</span>, strict field allowlists, <span class="mono" style="font-size:11px;">request.time</span> checks &amp; parent-child checks.</p></div>
+                  </div>
+                  <div class="card white" style="padding:12px 16px; display:flex; gap:14px; align-items:center;">
+                    <span class="tag" style="background:#dbeafe; color:#1d4ed8; border-color:#bfdbfe; min-width:74px; text-align:center;">Layer 4</span>
+                    <div><strong style="font-size:13.5px;">XSS-Safe React Markdown Renderer</strong><p style="font-size:12px;">Pure JSX parsing — <strong>zero <span class="mono" style="font-size:11px;">dangerouslySetInnerHTML</span></strong>; links restricted strictly to <span class="mono" style="font-size:11px;">http/https</span>.</p></div>
+                  </div>
+                  <div class="card orange" style="padding:12px 16px; display:flex; gap:14px; align-items:center;">
+                    <span class="tag" style="min-width:74px; text-align:center;">Layer 5</span>
+                    <div><strong style="font-size:13.5px;">Recipe-Only &amp; Food Safety Guardrails</strong><p style="font-size:12px;">Blocks off-topic &amp; prompt-override attempts; includes allergy label verification warnings.</p></div>
+                  </div>
+                </div>
+
+                <!-- Real firestore.rules snippet + blocked attacks -->
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                  <div class="code-block"><span class="code-cm">// firestore.rules — Real Excerpt (Zero-Trust)</span>
+<span class="code-kw">match</span> /{document=**} {
+  <span class="code-kw">allow</span> read, write: <span class="code-kw">if false</span>;  <span class="code-cm">// Default deny all</span>
+}
+
+<span class="code-kw">function</span> <span class="code-fn">isOwner</span>(userId) {
+  <span class="code-kw">return</span> request.auth != <span class="code-kw">null</span>
+    &amp;&amp; request.auth.token.email_verified == <span class="code-kw">true</span>
+    &amp;&amp; request.auth.uid == userId;
+}
+
+<span class="code-kw">function</span> <span class="code-fn">isValidId</span>(id) {
+  <span class="code-kw">return</span> id <span class="code-kw">is string</span> &amp;&amp; id.size() &lt;= 128
+    &amp;&amp; id.matches(<span class="code-str">'^[a-zA-Z0-9_\\-]+$'</span>);
+}</div>
+                  <div class="card white" style="padding:14px 18px; flex:1;">
+                    <h3 style="font-size:14px; margin-bottom:6px;">Threats Explicitly Blocked ("Dirty Dozen")</h3>
+                    <div class="grid-2" style="gap:6px 14px; font-size:12px; color:var(--ink-soft);">
+                      <div>✓ Cross-user profile/recipe reads</div>
+                      <div>✓ Shadow field (<span class="mono" style="font-size:11px;">isAdmin: true</span>)</div>
+                      <div>✓ Identity spoofing (<span class="mono" style="font-size:11px;">ownerId</span>)</div>
+                      <div>✓ Unverified email writes</div>
+                      <div>✓ Client timestamp forgery</div>
+                      <div>✓ Oversized content flooding</div>
+                      <div>✓ Orphaned chat messages</div>
+                      <div>✓ Invalid enum / array types</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Security Specification · firestore.rules &amp; security_spec.md</span>
+              <span class="mono">07 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 8: STEP-BY-STEP DEVELOPMENT -->
+          <section class="slide" data-title="Step-by-Step Development Process" data-notes="Our development followed 7 structured milestones — starting from requirements and visual design, through backend API proxy, Firebase security rules, modular React components, local food imagery, real-world latency/streaming optimization, and full automated verification.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">07 · Engineering Process</div>
+                <h2 class="slide-title">How We Developed Recipe AI — Step by Step</h2>
+                <p class="slide-sub">Seven disciplined phases from initial concept to deployed, verified full-stack application.</p>
+              </div>
+              <div class="brand-mark">7 Build Phases</div>
+            </div>
+            <div class="slide-body">
+              <div class="timeline">
+                <div class="t-step">
+                  <div class="t-num">1</div>
+                  <h4>Design &amp; Scope</h4>
+                  <p>Defined strict recipe-only identity, warm orange &amp; green palette, editorial fonts, and mobile layout.</p>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">2</div>
+                  <h4>Backend &amp; AI Proxy</h4>
+                  <p>Built Express <span class="mono" style="font-size:10px;">server.ts</span> with Zod schemas, <span class="mono" style="font-size:10px;">@google/genai</span>, and SSE streaming endpoints.</p>
+                </div>
+                <div class="t-step accent">
+                  <div class="t-num">3</div>
+                  <h4>Firebase &amp; Rules</h4>
+                  <p>Modeled <span class="mono" style="font-size:10px;">blueprint.json</span>, wrote hardened <span class="mono" style="font-size:10px;">firestore.rules</span>, linted &amp; deployed.</p>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">4</div>
+                  <h4>Modular UI Components</h4>
+                  <p>Created Sidebar, Composer (img/file/voice), Discover, Cookbook, History, Auth &amp; Settings.</p>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">5</div>
+                  <h4>Visual Food Assets</h4>
+                  <p>Added 6 local high-res dish &amp; hero images in <span class="mono" style="font-size:10px;">/src/assets/images</span> for fast reliable loading.</p>
+                </div>
+                <div class="t-step accent">
+                  <div class="t-num">6</div>
+                  <h4>Speed &amp; Reliability Fixes</h4>
+                  <p>Switched to <span class="mono" style="font-size:10px;">flash-lite</span>, fixed SSE disconnect, removed brittle JSON stripping, added <span class="mono" style="font-size:10px;">SafeMarkdown</span>.</p>
+                </div>
+                <div class="t-step">
+                  <div class="t-num">7</div>
+                  <h4>Test &amp; Verify</h4>
+                  <p>Passed <span class="mono" style="font-size:10px;">tsc --noEmit</span>, <span class="mono" style="font-size:10px;">vite build</span>, rules audit &amp; live curl API tests across recipes.</p>
+                </div>
+              </div>
+
+              <div class="grid-3" style="margin-top:24px;">
+                <div class="card white" style="padding:16px 20px;">
+                  <h3>Key Backend Files</h3>
+                  <p class="mono" style="font-size:12px; line-height:1.7; color:var(--ink);">server.ts<br/>firestore.rules<br/>firebase-blueprint.json<br/>security_spec.md</p>
+                </div>
+                <div class="card white" style="padding:16px 20px;">
+                  <h3>Key Frontend Modules</h3>
+                  <p class="mono" style="font-size:12px; line-height:1.7; color:var(--ink);">src/App.tsx · DiscoverView.tsx<br/>ChatComposer.tsx · SafeMarkdown.tsx<br/>RecipeDetailView.tsx · AuthModal.tsx<br/>SettingsModal.tsx · Sidebar.tsx</p>
+                </div>
+                <div class="card white" style="padding:16px 20px;">
+                  <h3>Key Logic &amp; Data Helpers</h3>
+                  <p class="mono" style="font-size:12px; line-height:1.7; color:var(--ink);">src/lib/firebase.ts<br/>src/lib/storage.ts (Dual-Layer)<br/>src/lib/recipeParser.ts<br/>src/data/curatedRecipes.ts</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Step-by-Step Development Workflow</span>
+              <span class="mono">08 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 9: DEBUGGING & PERFORMANCE -->
+          <section class="slide" data-title="Real Debugging & Speed Optimization" data-notes="Professors appreciate real engineering problem-solving. Show the measured latency chart: switching from gemini-helium (45s) and strict JSON schema (18.7s) down to gemini-3.5-flash-lite streaming (~3-6s) and instant 71ms greetings. Also show the actual mobile screenshot where Dosa only showed an intro paragraph before we fixed it by switching to direct Markdown streaming.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">08 · Real Engineering Challenges</div>
+                <h2 class="slide-title">Debugging &amp; Performance Optimization</h2>
+                <p class="slide-sub">Measured response-time improvements and how we solved missing recipes during live testing.</p>
+              </div>
+              <div class="brand-mark" style="background:var(--orange-soft); color:var(--orange-dark);">~10× Faster Replies</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:24px; align-items:center;">
+                <!-- Measured Latency Bar Chart SVG -->
+                <div class="card white" style="padding:22px;">
+                  <h3 style="margin-bottom:4px;">Measured Response Latency (Lower Is Better)</h3>
+                  <p style="font-size:12px; margin-bottom:16px;">Benchmarked directly against live server endpoints in this workspace.</p>
+                  <svg viewBox="0 0 520 265" width="100%" height="265" role="img" aria-label="Measured AI Response Latency Bar Chart">
+                    <!-- Gridlines -->
+                    <line x1="150" y1="20" x2="150" y2="232" stroke="#d6d3d1" stroke-width="1.5"/>
+                    <line x1="220" y1="20" x2="220" y2="232" stroke="#f5f5f4" stroke-width="1"/>
+                    <line x1="290" y1="20" x2="290" y2="232" stroke="#f5f5f4" stroke-width="1"/>
+                    <line x1="360" y1="20" x2="360" y2="232" stroke="#f5f5f4" stroke-width="1"/>
+                    <line x1="430" y1="20" x2="430" y2="232" stroke="#f5f5f4" stroke-width="1"/>
+
+                    <!-- Row 1: 45.2s -->
+                    <text x="140" y="50" text-anchor="end" font-size="12" font-weight="600" fill="#57534e" font-family="Plus Jakarta Sans">Initial Heavy Model</text>
+                    <rect x="150" y="30" width="315" height="30" rx="7" fill="#dc2626"/>
+                    <text x="472" y="50" font-size="12" font-weight="700" fill="#991b1b" font-family="JetBrains Mono">45.2s</text>
+
+                    <!-- Row 2: 18.7s -->
+                    <text x="140" y="102" text-anchor="end" font-size="12" font-weight="600" fill="#57534e" font-family="Plus Jakarta Sans">Strict JSON Schema</text>
+                    <rect x="150" y="82" width="131" height="30" rx="7" fill="#f59e0b"/>
+                    <text x="289" y="102" font-size="12" font-weight="700" fill="#b45309" font-family="JetBrains Mono">18.7s</text>
+
+                    <!-- Row 3: 4.0s -->
+                    <text x="140" y="154" text-anchor="end" font-size="12" font-weight="600" fill="#1c1917" font-family="Plus Jakarta Sans">Direct Stream Recipe</text>
+                    <rect x="150" y="134" width="34" height="30" rx="7" fill="#ea580c"/>
+                    <text x="192" y="154" font-size="12" font-weight="700" fill="#c2410c" font-family="JetBrains Mono">3.4 – 6.1s</text>
+
+                    <!-- Row 4: 0.72s -->
+                    <text x="140" y="206" text-anchor="end" font-size="12" font-weight="600" fill="#1c1917" font-family="Plus Jakarta Sans">Greeting / Rejection</text>
+                    <rect x="150" y="186" width="10" height="30" rx="5" fill="#15803d"/>
+                    <text x="168" y="206" font-size="12" font-weight="700" fill="#15803d" font-family="JetBrains Mono">0.07 – 0.72s</text>
+
+                    <!-- Axis Labels -->
+                    <text x="150" y="252" text-anchor="middle" font-size="11" fill="#78716c" font-family="JetBrains Mono">0s</text>
+                    <text x="220" y="252" text-anchor="middle" font-size="11" fill="#78716c" font-family="JetBrains Mono">10s</text>
+                    <text x="290" y="252" text-anchor="middle" font-size="11" fill="#78716c" font-family="JetBrains Mono">20s</text>
+                    <text x="360" y="252" text-anchor="middle" font-size="11" fill="#78716c" font-family="JetBrains Mono">30s</text>
+                    <text x="430" y="252" text-anchor="middle" font-size="11" fill="#78716c" font-family="JetBrains Mono">40s</text>
+                  </svg>
+                </div>
+
+                <!-- Real Screenshot Case Study -->
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="shot-wrap">
+                    <img src="/assets/aistudio/Screenshot_20261228-151152_Google_adc95a1f.png" alt="Real mobile screenshot showing earlier truncated recipe bug" />
+                    <div style="display:flex; flex-direction:column; gap:10px;">
+                      <span class="tag" style="width:fit-content;">Real Bug Solved</span>
+                      <h3 style="font-size:16px;">Why Recipes Went Missing</h3>
+                      <p style="font-size:12.5px; color:var(--ink-soft); line-height:1.5;">
+                        <strong>Root Cause:</strong> The server stripped a hidden JSON block after the intro text. One syntax error on complex dishes (Dosa, Biryani) silently dropped the entire recipe.
+                      </p>
+                      <p style="font-size:12.5px; color:var(--green); line-height:1.5;">
+                        <strong>Fix:</strong> Stream the <em>full formatted Markdown</em> directly, render with <span class="mono" style="font-size:11px;">SafeMarkdown.tsx</span>, and extract saveable cards via <span class="mono" style="font-size:11px;">recipeParser.ts</span>.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card orange" style="padding:14px 18px;">
+                    <h3 style="font-size:14px; margin-bottom:4px;">Also Fixed: Node.js 22 SSE Disconnect Bug</h3>
+                    <p style="font-size:12.5px;">Changed <span class="mono" style="font-size:11px;">req.on('close')</span> to <span class="mono" style="font-size:11px;">res.on('close')</span> so streams stay open until all recipe text finishes arriving.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Testing, Debugging &amp; Measured Optimization Results</span>
+              <span class="mono">09 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 10: LIVE DEMO SCRIPT -->
+          <section class="slide" data-title="Live Demo Walkthrough Script" data-notes="Follow these 6 steps during your 2-to-3-minute live demo so everything runs smoothly and shows off speed, accuracy, security, and database persistence.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">09 · Live Demonstration</div>
+                <h2 class="slide-title">2–3 Minute Live Demo Flow</h2>
+                <p class="slide-sub">Exact step-by-step sequence to showcase every key capability cleanly in front of your sir.</p>
+              </div>
+              <div class="brand-mark">Live Demo Ready</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:14px;">
+                <div class="demo-card">
+                  <div class="demo-num">1</div>
+                  <div>
+                    <h4>Home Screen &amp; Responsive UI</h4>
+                    <p>Open Recipe AI, toggle <strong>Light / Dark mode</strong>, and expand/collapse the sidebar to show ChatGPT/Gemini-inspired clean design.</p>
+                  </div>
+                </div>
+                <div class="demo-card">
+                  <div class="demo-num">2</div>
+                  <div>
+                    <h4>Natural Greeting Fast-Path</h4>
+                    <p>Send <strong>"Hi"</strong> — show the instant friendly reply in under 100ms inviting a cooking question.</p>
+                  </div>
+                </div>
+                <div class="demo-card">
+                  <div class="demo-num">3</div>
+                  <div>
+                    <h4>Complete Streaming Recipe</h4>
+                    <p>Ask <strong>"I want Dosa recipe"</strong> or <strong>"How to make biryani"</strong> — watch ingredients, steps, tips, and allergy notes stream live, then click <strong>Save Recipe</strong>.</p>
+                  </div>
+                </div>
+                <div class="demo-card">
+                  <div class="demo-num">4</div>
+                  <div>
+                    <h4>Strict Recipe-Only Security Test</h4>
+                    <p>Ask <strong>"Who won the FIFA World Cup?"</strong> — prove the assistant politely refuses non-food topics.</p>
+                  </div>
+                </div>
+                <div class="demo-card">
+                  <div class="demo-num">5</div>
+                  <div>
+                    <h4>Recipe Discovery &amp; Load More</h4>
+                    <p>Switch to <strong>Discover</strong>, filter by diet/cuisine, try <strong>By Ingredients</strong>, and tap <strong>Load More Recipes</strong> to prove unlimited suggestions.</p>
+                  </div>
+                </div>
+                <div class="demo-card">
+                  <div class="demo-num">6</div>
+                  <div>
+                    <h4>Cookbook, History &amp; Settings</h4>
+                    <p>Open <strong>Saved Recipes</strong>, <strong>History</strong>, and <strong>Settings → Personalization</strong> (set allergies/diet) + show JSON chat export.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="card dark-box" style="margin-top:20px; padding:16px 22px; display:flex; align-items:center; justify-content:space-between;">
+                <div style="font-size:13.5px;">
+                  <strong>Pro Tip:</strong> Also try uploading a food photo in the composer to demonstrate <em>multimodal Gemini vision</em>!
+                </div>
+                <span class="tag dark">Optional Bonus</span>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Live Presentation Walkthrough</span>
+              <span class="mono">10 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 11: LIMITATIONS & FUTURE SCOPE -->
+          <section class="slide" data-title="Limitations & Future Roadmap" data-notes="Always be honest about current limitations and show a realistic roadmap. Mention API key quotas for Google Search grounding, email auth activation in Firebase console, and estimated nutrition values — followed by exciting next features like grocery lists and hands-free cooking timers.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">10 · Honest Evaluation</div>
+                <h2 class="slide-title">Current Limitations &amp; Future Scope</h2>
+                <p class="slide-sub">Transparent assessment of constraints alongside planned improvements for the next version.</p>
+              </div>
+              <div class="brand-mark">Roadmap</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:24px;">
+                <div class="card white">
+                  <span class="tag" style="margin-bottom:12px;">Current Limitations</span>
+                  <h3>What Depends on External Setup</h3>
+                  <ul class="clean-list" style="margin-top:10px;">
+                    <li><strong>API &amp; Search Grounding Quota:</strong> Live Google Search citations returned HTTP <span class="mono" style="font-size:11.5px;">429</span> on the free-tier key; full web grounding requires a key with quota in Secrets.</li>
+                    <li><strong>Email/Password Activation:</strong> Google Sign-In works immediately; Email/Password requires enabling that sign-in method inside Firebase Console.</li>
+                    <li><strong>Estimated Nutrition Only:</strong> Nutritional figures are AI-generated guidance and not lab-verified clinical measurements.</li>
+                    <li><strong>Single-User Collections:</strong> Recipes are private to each owner; public community sharing is not yet enabled.</li>
+                  </ul>
+                </div>
+                <div class="card green">
+                  <span class="tag green" style="margin-bottom:12px;">Future Enhancements</span>
+                  <h3>Where Recipe AI Goes Next</h3>
+                  <ul class="clean-list green" style="margin-top:10px;">
+                    <li><strong>Smart Grocery Lists &amp; Meal Planner:</strong> Convert weekly recipes into a checked shopping list automatically.</li>
+                    <li><strong>Hands-Free Cooking Mode:</strong> Step-by-step full-screen guide with built-in voice controls and countdown timers.</li>
+                    <li><strong>Live Grounded Web Citations:</strong> Attach clickable verified recipe source links when Search grounding quota is active.</li>
+                    <li><strong>Moderated Community Sharing:</strong> Let cooks publish verified recipes with ratings, photos, and remixing.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Evaluation &amp; Future Enhancements</span>
+              <span class="mono">11 / 12</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 12: VIVA Q&A & THANK YOU -->
+          <section class="slide dark" data-title="Viva Q&A Summary & Thank You" data-notes="Keep this slide up during sir's questions! Each bullet answers the 4 most likely viva questions in one confident sentence: database choice, API key safety, Firestore isolation, and XSS protection.">
+            <div class="slide-top">
+              <div>
+                <div class="eyebrow">11 · Viva &amp; Q&amp;A Reference</div>
+                <h2 class="slide-title">Thank You — Questions?</h2>
+                <p class="slide-sub">Quick summary of key technical answers for viva and project review.</p>
+              </div>
+              <div class="brand-mark">Recipe AI</div>
+            </div>
+            <div class="slide-body">
+              <div class="grid-2" style="gap:16px;">
+                <div class="card dark-box">
+                  <h3 style="color:#fdba74; font-size:14.5px;">Which database is used &amp; why?</h3>
+                  <p style="font-size:13px;"><strong>Google Cloud Firestore</strong> (NoSQL) for real-time cross-device sync on verified accounts, plus browser <span class="mono" style="font-size:11.5px;">localStorage</span> for instant Guest Mode.</p>
+                </div>
+                <div class="card dark-box">
+                  <h3 style="color:#fdba74; font-size:14.5px;">Is the Gemini API key safe?</h3>
+                  <p style="font-size:13px;">Yes. It stays strictly on the Node.js/Express backend (<span class="mono" style="font-size:11.5px;">process.env</span>). The browser never receives or displays the key.</p>
+                </div>
+                <div class="card dark-box">
+                  <h3 style="color:#86efac; font-size:14.5px;">How is user data isolated?</h3>
+                  <p style="font-size:13px;">Zero-trust <span class="mono" style="font-size:11.5px;">firestore.rules</span> default to deny-all and require <span class="mono" style="font-size:11.5px;">auth.uid == userId</span>, verified email, field allowlists &amp; immutable owners.</p>
+                </div>
+                <div class="card dark-box">
+                  <h3 style="color:#86efac; font-size:14.5px;">How do you prevent XSS in AI replies?</h3>
+                  <p style="font-size:13px;">Pure-React <span class="mono" style="font-size:11.5px;">SafeMarkdown.tsx</span> renders JSX safely with zero <span class="mono" style="font-size:11.5px;">dangerouslySetInnerHTML</span> and validates links to <span class="mono" style="font-size:11.5px;">http/https</span>.</p>
+                </div>
+              </div>
+              <div style="margin-top:22px; display:flex; align-items:center; gap:22px; padding:18px 24px; border-radius:16px; background:#211f1d; border:1px solid #312e2a;">
+                <img src="/src/assets/images/hero_culinary_mark_1798444811168.jpg" alt="Recipe AI" style="width:70px; height:70px; object-fit:cover; border-radius:14px; flex-shrink:0;" />
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-display); font-size:24px; color:#fff; font-weight:600;">Recipe AI — One AI. Only Recipes. Unlimited Food Ideas.</div>
+                  <div class="mono" style="font-size:12px; color:#fdba74; margin-top:4px;">https://ais-pre-5vzbyxnyqazbwd7dez4yej-366821142600.asia-east1.run.app</div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-foot">
+              <span>Recipe AI · End of Presentation</span>
+              <span class="mono">12 / 12 · Press Print PDF for handouts</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Speaker Notes Drawer -->
+      <aside class="notes-drawer" id="notesDrawer" aria-live="polite">
+        <h5>Speaker Notes (Press N to hide)</h5>
+        <p id="notesText"></p>
+      </aside>
+
+      <!-- Overview Grid -->
+      <div class="overview" id="overview">
+        <div class="overview-head">
+          <h2 style="font-family:var(--font-display); font-size:26px;">All 12 Slides</h2>
+          <button class="tb-btn primary" type="button" onclick="toggleOverview()">Close Overview (G)</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+      </div>
+
+      <!-- Presenter Toolbar -->
+      <nav class="toolbar" aria-label="Presentation controls">
+        <button class="tb-btn" type="button" onclick="prevSlide()" title="Previous slide (←)">← Prev</button>
+        <span class="tb-counter" id="counter">1 / 12</span>
+        <button class="tb-btn primary" type="button" onclick="nextSlide()" title="Next slide (→ or Space)">Next →</button>
+        <span class="tb-sep"></span>
+        <button class="tb-btn" type="button" onclick="toggleOverview()" title="Slide overview (G)">Grid</button>
+        <button class="tb-btn" type="button" onclick="toggleNotes()" title="Speaker notes (N)">Notes</button>
+        <button class="tb-btn" type="button" onclick="toggleFullscreen()" title="Fullscreen (F)">Fullscreen</button>
+        <button class="tb-btn" type="button" onclick="window.print()" title="Export 12 slides to PDF">Print / PDF</button>
+      </nav>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const viewport = document.getElementById('viewport');
+      const counter = document.getElementById('counter');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesText = document.getElementById('notesText');
+      const overview = document.getElementById('overview');
+      const overviewGrid = document.getElementById('overviewGrid');
+      let current = 0;
+
+      function fitSlide() {
+        const availW = window.innerWidth - 48;
+        const availH = window.innerHeight - 104;
+        const scale = Math.min(availW / 1280, availH / 720, 1.15);
+        viewport.style.transform = `scale(${Math.max(scale, 0.25)})`;
+      }
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        notesText.textContent = slides[current].getAttribute('data-notes') || '';
+        Array.from(overviewGrid.children).forEach((el, i) => {
+          el.classList.toggle('current', i === current);
+        });
+      }
+
+      function nextSlide() { showSlide(current + 1); }
+      function prevSlide() { showSlide(current - 1); }
+      function toggleNotes() { notesDrawer.classList.toggle('open'); }
+      function toggleOverview() { overview.classList.toggle('open'); }
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Build overview grid
+      slides.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ov-item' + (i === 0 ? ' current' : '');
+        btn.innerHTML = `<div class="ov-n">SLIDE ${String(i + 1).padStart(2, '0')}</div><div class="ov-t">${s.getAttribute('data-title') || 'Slide'}</div>`;
+        btn.onclick = () => {
+          showSlide(i);
+          toggleOverview();
+        };
+        overviewGrid.appendChild(btn);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !overview.classList.contains('open'))) {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key.toLowerCase() === 'n') {
+          toggleNotes();
+        } else if (e.key.toLowerCase() === 'g') {
+          toggleOverview();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key === 'Escape') {
+          overview.classList.remove('open');
+          notesDrawer.classList.remove('open');
+        }
+      });
+
+      // Touch swipe navigation on mobile/tablet
+      let touchX = null;
+      document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 55) dx < 0 ? nextSlide() : prevSlide();
+        touchX = null;
+      }, { passive: true });
+
+      window.addEventListener('resize', fitSlide);
+      fitSlide();
+      showSlide(0);
+    </script>
+  </body>
+</html>

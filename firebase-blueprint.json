@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile isolated strictly to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "bio", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Personalization, dietary restrictions, allergy notices, voice, image, and theme settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferredCuisine": { "type": "string", "maxLength": 60 },
+        "dietType": { "type": "string", "enum": ["all", "vegetarian", "non-vegetarian", "vegan", "eggetarian"] },
+        "preferredLanguage": { "type": "string", "maxLength": 40 },
+        "skillLevel": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "responseStyle": { "type": "string", "enum": ["concise", "detailed", "step-by-step"] },
+        "dietaryPreferences": { "type": "array" },
+        "allergies": { "type": "array" },
+        "voiceInputEnabled": { "type": "boolean" },
+        "spokenResponsesEnabled": { "type": "boolean" },
+        "showFoodImages": { "type": "boolean" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "preferredCuisine",
+        "dietType",
+        "preferredLanguage",
+        "skillLevel",
+        "responseStyle",
+        "dietaryPreferences",
+        "allergies",
+        "voiceInputEnabled",
+        "spokenResponsesEnabled",
+        "showFoodImages",
+        "theme",
+        "updatedAt"
+      ]
+    },
+    "ChatConversation": {
+      "title": "ChatConversation",
+      "description": "A recipe-only chat thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "lastMessagePreview": { "type": "string", "maxLength": 160 },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a user's recipe conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "hasAttachment": { "type": "boolean" },
+        "attachmentLabel": { "type": "string", "maxLength": 120 },
+        "isRejection": { "type": "boolean" },
+        "recipeData": { "type": "object" },
+        "imageUrls": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "conversationId", "role", "content", "hasAttachment", "attachmentLabel", "isRejection", "createdAt"]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "A favourite recipe saved to the user's private cookbook.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "cuisine": { "type": "string", "maxLength": 60 },
+        "prepTime": { "type": "string", "maxLength": 40 },
+        "cookTime": { "type": "string", "maxLength": 40 },
+        "totalTime": { "type": "string", "maxLength": 40 },
+        "servings": { "type": "string", "maxLength": 40 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "diet": { "type": "string", "enum": ["vegetarian", "non-vegetarian", "vegan", "eggetarian"] },
+        "imageKey": { "type": "string", "maxLength": 80 },
+        "ingredients": { "type": "array" },
+        "instructions": { "type": "array" },
+        "tips": { "type": "array" },
+        "substitutions": { "type": "array" },
+        "servingSuggestions": { "type": "string", "maxLength": 400 },
+        "storageInstructions": { "type": "string", "maxLength": 400 },
+        "nutritionNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "cuisine",
+        "prepTime",
+        "cookTime",
+        "totalTime",
+        "servings",
+        "difficulty",
+        "diet",
+        "imageKey",
+        "ingredients",
+        "instructions",
+        "tips",
+        "substitutions",
+        "servingSuggestions",
+        "storageInstructions",
+        "nutritionNote",
+        "createdAt"
+      ]
+    },
+    "RecipeHistoryItem": {
+      "title": "RecipeHistoryItem",
+      "description": "Record of a previously viewed recipe in the user's history.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cuisine": { "type": "string", "maxLength": 60 },
+        "totalTime": { "type": "string", "maxLength": 40 },
+        "difficulty": { "type": "string", "maxLength": 20 },
+        "imageKey": { "type": "string", "maxLength": 80 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recipeId", "title", "cuisine", "totalTime", "difficulty", "imageKey", "viewedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account granting access to manage recipes, categories, and Pinecone sync.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "RecipeCategory": {
+      "title": "RecipeCategory",
+      "description": "Admin-managed recipe category and its approved varieties.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "varieties": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "varieties", "createdAt", "updatedAt"]
+    },
+    "KnowledgeRecipe": {
+      "title": "KnowledgeRecipe",
+      "description": "Complete administrator-approved recipe record stored in Firestore and synchronized to Pinecone.",
+      "type": "object",
+      "properties": {
+        "recipeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "variety": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "ingredients": { "type": "array" },
+        "prepTime": { "type": "string", "maxLength": 40 },
+        "cookTime": { "type": "string", "maxLength": 40 },
+        "servings": { "type": "string", "maxLength": 40 },
+        "instructions": { "type": "array" },
+        "cookingTips": { "type": "array" },
+        "published": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 160000 },
+        "isTrending": { "type": "boolean" },
+        "trendingOrder": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "indexingStatus": { "type": "string", "enum": ["pending", "indexed", "removed", "error", "not_configured"] },
+        "indexingError": { "type": "string", "maxLength": 400 },
+        "lastIndexedAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipeName",
+        "category",
+        "variety",
+        "description",
+        "ingredients",
+        "prepTime",
+        "cookTime",
+        "servings",
+        "instructions",
+        "cookingTips",
+        "published",
+        "indexingStatus",
+        "indexingError",
+        "lastIndexedAt",
+        "createdBy",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile document accessible solely to the owning authenticated user."
+    },
+    "/users/{userId}/preferences/settings": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Private dietary, allergy, personalization, voice, image, and theme settings."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ChatConversation" },
+      "description": "User's private recipe chat conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a specific user conversation."
+    },
+    "/users/{userId}/savedRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "User's private saved favourite recipes."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/RecipeHistoryItem" },
+      "description": "User's previously viewed recipe history."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin records. Only admins can list or manage admin records."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/RecipeCategory" },
+      "description": "Admin-managed recipe categories and approved varieties. Public read, admin write."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/KnowledgeRecipe" },
+      "description": "Master recipe knowledge base. Published recipes are readable for RAG/users; drafts and all writes require admin role."
+    }
+  }
+}
